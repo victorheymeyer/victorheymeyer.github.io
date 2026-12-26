@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb Jobs Tracker</title>
+<style>
+  :root { --ink:#222; --muted:#777; --line:#e4e4e4; --bg:#fafafa; --accent:#ff5a5f; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); margin: 0; padding: 24px;
+         max-width: 900px; margin-inline: auto; line-height: 1.5; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 0.9rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+           gap: 12px; margin-bottom: 28px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .num { font-size: 1.8rem; font-weight: 600; }
+  .card .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .03em; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:20px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 12px; }
+  .row { display:flex; flex-wrap:wrap; gap:24px; }
+  .row > div { flex:1; min-width: 220px; }
+  ul.mini { list-style:none; padding:0; margin:0; font-size:0.9rem; }
+  ul.mini li { display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed var(--line); }
+  ul.mini li span:last-child { color: var(--muted); }
+  select { font-size:0.9rem; padding:4px 8px; border:1px solid var(--line); border-radius:6px; }
+  canvas { width:100%; height:auto; }
+  #status { color: var(--muted); font-size:0.9rem; }
+  .err { color: var(--accent); }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:0.8rem; margin-top:10px; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  footer { color: var(--muted); font-size:0.8rem; margin-top:28px; }
+
+  /* jobs table + filter */
+  .filter { display:flex; flex-wrap:wrap; gap:10px 16px; margin-bottom:14px; }
+  .chk { font-size:0.85rem; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+         background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 10px; }
+  .chk input { margin:0; }
+  #jobs-count { color:var(--muted); font-size:0.85rem; margin-bottom:8px; }
+  table.jobs { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  table.jobs th { text-align:left; color:var(--muted); font-weight:600; font-size:0.75rem;
+                  text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid var(--line); padding:6px 8px; }
+  table.jobs td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.jobs tr:hover td { background:#fafafa; }
+  table.jobs a { color:#0077b6; text-decoration:none; }
+  table.jobs a:hover { text-decoration:underline; }
+  .clearlink { font-size:0.8rem; color:var(--muted); cursor:pointer; text-decoration:underline; margin-left:4px; }
+</style>
+</head>
+<body>
+  <h1>Airbnb Jobs Tracker</h1>
+  <p class="sub">Daily snapshots of Airbnb's public job board. Having fun, learning, just trying stuff out.</p>
+
+  <div id="status">Loading…</div>
+
+  <div id="content" style="display:none;">
+    <div class="cards">
+      <div class="card"><div class="num" id="c-open">–</div><div class="lbl">Open roles (latest)</div></div>
+      <div class="card"><div class="num" id="c-snaps">–</div><div class="lbl">Snapshots stored</div></div>
+      <div class="card"><div class="num" id="c-depts">–</div><div class="lbl">Departments</div></div>
+      <div class="card"><div class="num" id="c-locs">–</div><div class="lbl">Locations</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Openings over time
+        &nbsp;<select id="mode">
+          <option value="total">Total</option>
+          <option value="dept">By department (top 8)</option>
+          <option value="loc">By location (top 8)</option>
+        </select>
+      </h2>
+      <canvas id="chart" width="860" height="360"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Latest snapshot breakdown</h2>
+      <div class="row">
+        <div><strong>Top departments</strong><ul class="mini" id="top-depts"></ul></div>
+        <div><strong>Top locations</strong><ul class="mini" id="top-locs"></ul></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Current openings · Seattle, Bellevue &amp; Remote-US</h2>
+      <div class="filter" id="dept-filter"></div>
+      <div id="jobs-count"></div>
+      <table class="jobs">
+        <thead><tr><th>Role</th><th>Department</th><th>Location</th><th>Age</th></tr></thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer id="foot"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zqdvrgtahhejxqjtlbmq.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxZHZyZ3RhaGhlanhxanRsYm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2Mzk4NTgsImV4cCI6MjA5NzIxNTg1OH0.CM4P4BE1UgS4sAiKC_QPKHqtbvD0oFZ5UKKz7ag9xK8";   // <-- same key as your LLM page
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const PALETTE = ["#ff5a5f","#0077b6","#2a9d8f","#e9c46a","#9b5de5","#f15bb5","#00bbf9","#8d99ae"];
+const TARGET_ORDER = ["Seattle, WA", "Bellevue, WA", "Remote - US"];
+let DATA = null, MODE = "total";
+let TABLE_JOBS = [];
+let SELECTED_DEPTS = new Set();
+let FIRST_SEEN = new Map();
+
+const normLoc = s => (s || "").trim().replace(/\s+/g, " ");
+const escapeHtml = s => String(s).replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Loose, case-insensitive matching since the source location strings are messy.
+function locationGroup(rawLoc) {
+  const s = normLoc(rawLoc);
+  if (/seattle/i.test(s)) return "Seattle, WA";
+  if (/bellevue/i.test(s)) return "Bellevue, WA";
+  if (/remote/i.test(s) && /\bus(a)?\b/i.test(s)) return "Remote - US";
+  return null;
+}
+
+// --- data fetching ---
+async function fetchAllLight() {
+  // All snapshots, light columns only. Paginate around Supabase's 1000-row cap.
+  const pageSize = 1000;
+  let from = 0, all = [];
+  while (true) {
+    const { data, error } = await supabaseClient
+      .from("raw_airbnb_jobs")
+      .select("snapshot_date, location_name, departments, job_id")
+      .order("snapshot_date", { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    all = all.concat(data);
+    if (data.length < pageSize) break;
+    from += pageSize;
+  }
+  return all;
+}
+
+async function fetchLatestJobs(latestDate) {
+  // One snapshot (~235 rows, under the cap) with the display columns the table needs.
+  const { data, error } = await supabaseClient
+    .from("raw_airbnb_jobs")
+    .select("title, absolute_url, location_name, departments, first_published, job_id")
+    .eq("snapshot_date", latestDate)
+    .limit(1000);
+  if (error) throw error;
+  return data;
+}
+
+// Earliest snapshot_date we have ever recorded for each job_id.
+function buildFirstSeen(rows) {
+  const seen = new Map();
+  for (const r of rows) {
+    const cur = seen.get(r.job_id);
+    if (!cur || r.snapshot_date < cur) seen.set(r.job_id, r.snapshot_date);
+  }
+  return seen;
+}
+
+// --- aggregation for chart + breakdown ---
+function aggregate(rows) {
+  const totalByDate = new Map(), deptByDate = new Map(), locByDate = new Map();
+  for (const r of rows) {
+    const d = r.snapshot_date;
+    totalByDate.set(d, (totalByDate.get(d) || 0) + 1);
+
+    if (!deptByDate.has(d)) deptByDate.set(d, new Map());
+    const dm = deptByDate.get(d);
+    const depts = r.departments || [];
+    if (depts.length === 0) dm.set("(none)", (dm.get("(none)") || 0) + 1);
+    else for (const dep of depts) {
+      const n = dep.name || "(unknown)";
+      dm.set(n, (dm.get(n) || 0) + 1);
+    }
+
+    if (!locByDate.has(d)) locByDate.set(d, new Map());
+    const lm = locByDate.get(d);
+    const loc = normLoc(r.location_name) || "(none)";   // merges whitespace variants
+    lm.set(loc, (lm.get(loc) || 0) + 1);
+  }
+  const dates = [...totalByDate.keys()].sort();
+  return { dates, totalByDate, deptByDate, locByDate };
+}
+
+function topSeries(byDate, latestDate, n) {
+  const latest = byDate.get(latestDate) || new Map();
+  return [...latest.entries()].sort((a,b) => b[1]-a[1]).slice(0, n).map(e => e[0]);
+}
+
+function buildSeries() {
+  const { dates, totalByDate, deptByDate, locByDate } = DATA;
+  const latest = dates[dates.length - 1];
+  if (MODE === "total")
+    return [{ label:"All open roles", color:PALETTE[0], values: dates.map(d => totalByDate.get(d) || 0) }];
+  const byDate = MODE === "dept" ? deptByDate : locByDate;
+  return topSeries(byDate, latest, 8).map((name, i) => ({
+    label: name, color: PALETTE[i % PALETTE.length],
+    values: dates.map(d => (byDate.get(d)?.get(name)) || 0)
+  }));
+}
+
+function drawChart() {
+  const series = buildSeries(), dates = DATA.dates, cv = document.getElementById("chart");
+  const dpr = window.devicePixelRatio || 1, W = 860, H = 360;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0,0,W,H);
+  const padL=46, padR=16, padT=14, padB=34, plotW = W-padL-padR, plotH = H-padT-padB;
+  let maxV = 0; for (const s of series) for (const v of s.values) if (v > maxV) maxV = v;
+  maxV = Math.max(maxV, 1) * 1.1;
+  ctx.strokeStyle = "#eee"; ctx.fillStyle = "#999"; ctx.font = "11px sans-serif";
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let i=0; i<=4; i++) {
+    const val = Math.round(maxV * i/4), y = padT + plotH - (val/maxV)*plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke();
+    ctx.fillText(val, padL-6, y);
+  }
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  const xFor = i => dates.length === 1 ? padL + plotW/2 : padL + (i/(dates.length-1))*plotW;
+  dates.forEach((d,i) => {
+    if (dates.length > 10 && i % Math.ceil(dates.length/10) !== 0) return;
+    ctx.fillText(d.slice(5), xFor(i), padT+plotH+6);
+  });
+  for (const s of series) {
+    ctx.strokeStyle = s.color; ctx.fillStyle = s.color; ctx.lineWidth = 2; ctx.beginPath();
+    s.values.forEach((v,i) => { const x=xFor(i), y=padT+plotH-(v/maxV)*plotH; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+    ctx.stroke();
+    s.values.forEach((v,i) => { const x=xFor(i), y=padT+plotH-(v/maxV)*plotH; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); });
+  }
+  document.getElementById("legend").innerHTML = MODE === "total" ? "" :
+    series.map(s => `<span><span class="dot" style="background:${s.color}"></span>${escapeHtml(s.label)}</span>`).join("");
+}
+
+function fillStatus(rows) {
+  const { dates, totalByDate, deptByDate, locByDate } = DATA;
+  const latest = dates[dates.length - 1];
+  document.getElementById("c-open").textContent  = totalByDate.get(latest);
+  document.getElementById("c-snaps").textContent = dates.length;
+  document.getElementById("c-depts").textContent = (deptByDate.get(latest) || new Map()).size;
+  document.getElementById("c-locs").textContent  = (locByDate.get(latest) || new Map()).size;
+  const list = (map, id) => {
+    const top = [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
+    document.getElementById(id).innerHTML = top.map(([k,v]) => `<li><span>${escapeHtml(k)}</span><span>${v}</span></li>`).join("");
+  };
+  list(deptByDate.get(latest) || new Map(), "top-depts");
+  list(locByDate.get(latest) || new Map(), "top-locs");
+  document.getElementById("foot").textContent =
+    `Snapshots ${dates[0]} → ${latest} · ${rows.length} total rows · data from Airbnb's public Greenhouse board`;
+}
+
+// --- jobs table for target locations ---
+function buildTableJobs(rows) {
+  const out = [];
+  for (const r of rows) {
+    const grp = locationGroup(r.location_name);
+    if (!grp) continue;
+    const depts = (r.departments || []).map(d => d.name || "(unknown)");
+    out.push({
+      title: r.title || "(untitled)",
+      url: r.absolute_url || "#",
+      location: normLoc(r.location_name),
+      group: grp,
+      depts: depts.length ? depts : ["(none)"],
+      first_published: r.first_published,
+      job_id: r.job_id
+    });
+  }
+  return out;
+}
+
+// Raw age in days: published date (preferred) or first-seen (fallback). N/A -> Infinity so it sorts last.
+function ageDays(job) {
+  const src = job.first_published || FIRST_SEEN.get(job.job_id);
+  if (!src) return Infinity;
+  const then = new Date(src.slice(0, 10) + "T00:00:00Z");
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  return Math.floor((today - then) / 86400000);
+}
+
+function ageLabel(job) {
+  const days = ageDays(job);
+  if (days === Infinity) return "N/A";
+  if (days <= 0) return "Today";
+  if (days === 1) return "1 day";
+  return `${days} days`;
+}
+
+function renderDeptFilter() {
+  const depts = [...new Set(TABLE_JOBS.flatMap(j => j.depts))].sort();
+  const box = document.getElementById("dept-filter");
+  box.innerHTML =
+    depts.map(d => `<label class="chk"><input type="checkbox" value="${escapeHtml(d)}"> ${escapeHtml(d)}</label>`).join("")
+    + `<span class="clearlink" id="clear-depts">clear</span>`;
+  box.querySelectorAll('input[type=checkbox]').forEach(cb =>
+    cb.addEventListener("change", () => {
+      cb.checked ? SELECTED_DEPTS.add(cb.value) : SELECTED_DEPTS.delete(cb.value);
+      renderTable();
+    })
+  );
+  document.getElementById("clear-depts").addEventListener("click", () => {
+    SELECTED_DEPTS.clear();
+    box.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+    renderTable();
+  });
+}
+
+function renderTable() {
+  const sel = SELECTED_DEPTS;
+  const jobs = TABLE_JOBS
+    .filter(j => sel.size === 0 || j.depts.some(d => sel.has(d)))
+    .sort((a,b) => {
+      const da = Math.max(0, ageDays(a)), db = Math.max(0, ageDays(b));
+      if (da !== db) return da - db;            // youngest first; N/A (Infinity) sinks to bottom
+      return a.title.localeCompare(b.title);    // tiebreaker
+    });
+  document.getElementById("jobs-body").innerHTML = jobs.map(j => {
+    return `
+    <tr>
+      <td><a href="${escapeHtml(j.url)}" target="_blank" rel="noopener">${escapeHtml(j.title)}</a></td>
+      <td>${escapeHtml(j.depts.join(", "))}</td>
+      <td>${escapeHtml(j.group)}</td>
+      <td>${escapeHtml(ageLabel(j))}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="4" style="color:var(--muted)">No matching roles.</td></tr>`;
+  document.getElementById("jobs-count").textContent =
+    `Showing ${jobs.length} of ${TABLE_JOBS.length} roles in these locations` +
+    (sel.size ? ` · filtered to ${sel.size} department${sel.size>1?"s":""}` : " · all departments");
+}
+
+async function init() {
+  try {
+    const lightRows = await fetchAllLight();
+    if (!lightRows.length) { document.getElementById("status").textContent = "No data yet."; return; }
+    DATA = aggregate(lightRows);
+    FIRST_SEEN = buildFirstSeen(lightRows);
+    fillStatus(lightRows);
+    drawChart();
+
+    const latest = DATA.dates[DATA.dates.length - 1];
+    const latestJobRows = await fetchLatestJobs(latest);
+    TABLE_JOBS = buildTableJobs(latestJobRows);
+    renderDeptFilter();
+    renderTable();
+
+    document.getElementById("status").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("mode").addEventListener("change", e => { MODE = e.target.value; drawChart(); });
+  } catch (err) {
+    document.getElementById("status").innerHTML = `<span class="err">Error loading data: ${err.message}</span>`;
+    console.error(err);
+  }
+}
+init();
+</script>
+</body>
+</html>

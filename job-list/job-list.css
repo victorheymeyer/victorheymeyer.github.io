@@ -1,0 +1,33 @@
+/* Shared by every page in /job-list/. Loaded after /styles.css, which defines the variables. */
+.job-list .container { max-width: 760px; }
+.job-list h1 { font-size: var(--fs-2xl); line-height: 1.25; margin: 0 0 var(--sp-20); }
+.job-list main p, .job-list main li, .job-list td { font-size: 16px; line-height: 1.6; }
+.job-list main ul { margin: var(--sp-12) 0 0; padding-left: var(--sp-20); }
+.job-list main ul.scope { margin: 0 0 var(--sp-24); }
+.job-list main li + li { margin-top: var(--sp-6); }
+.job-list .table-scroll { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.job-list table { table-layout: auto; }
+.job-list th, .job-list td { padding: var(--sp-14) var(--sp-16); vertical-align: middle; }
+.job-list th { font-size: var(--fs-xs); white-space: nowrap; }
+.job-list td { font-variant-numeric: tabular-nums; }
+.job-list tbody tr:last-child td { border-bottom: 0; }
+.job-list .num { text-align: right; }
+.job-list td .dl { display: inline-block; padding: var(--sp-8) var(--sp-16); background: var(--accent); color: var(--bg); font-weight: 600; border-radius: var(--radius-sm); }
+.job-list td .dl:hover { background: var(--accent-light); text-decoration: none; }
+.job-list td .alt { color: var(--muted); font-size: var(--fs-base); white-space: nowrap; margin-left: var(--sp-6); }
+.job-list a:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+.job-list .filter { display: flex; align-items: center; gap: var(--sp-10); margin-bottom: var(--sp-12); }
+.job-list .filter[hidden] { display: none; }
+.job-list .filter label { color: var(--muted); font-size: var(--fs-base); }
+.job-list .filter select { min-height: 44px; padding: 0 var(--sp-12); background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-size: 16px; }
+.job-list .sort { min-height: 44px; margin: calc(-1 * var(--sp-14)) 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.job-list .sort:hover { color: var(--text); }
+.job-list .sort:focus-visible, .job-list .filter select:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .job-list th, .job-list td { padding: var(--sp-12) var(--sp-8); }
+  .job-list th:first-child, .job-list td:first-child { padding-left: var(--sp-12); }
+  .job-list td { font-size: var(--fs-md); }
+  .job-list th { font-size: var(--fs-2xs); letter-spacing: 0; }
+  .job-list td .dl { padding: var(--sp-8) var(--sp-12); }
+  .job-list td .alt { display: block; margin: var(--sp-6) 0 0; }
+}

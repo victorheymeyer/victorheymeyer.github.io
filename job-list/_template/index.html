@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{FUNCTION}} Job Lists</title>
+  <meta name="description" content="A free list of {{JOB_COUNT}} {{FUNCTION_LOWERCASE}} jobs in the {{METRO}} area, as of {{AS_OF_LONG}}." />
+  <link rel="canonical" href="https://heymeyer.com/job-list/{{FUNCTION_SLUG}}/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heymeyer.com/job-list/{{FUNCTION_SLUG}}/" />
+  <meta property="og:title" content="{{FUNCTION}} Jobs: {{METRO}}, {{MONTH_YEAR}}" />
+  <meta property="og:description" content="A free list of {{JOB_COUNT}} {{FUNCTION_LOWERCASE}} jobs in the {{METRO}} area, as of {{AS_OF_LONG}}." />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/job-list/job-list.css" />
+  <script defer src="/site-footer.js"></script>
+  <script defer src="/job-list/job-list.js"></script>
+</head>
+<body class="home job-list">
+  <div class="page">
+    <main class="container">
+      <h1>{{FUNCTION}} Job Lists</h1>
+
+      <ul class="scope">
+        <li>{{WHICH_ROLES}}</li>
+        <li>{{FUNCTION_SHORT}} Jobs in the metro area, plus a select few remote jobs.</li>
+        <li>Active jobs posted in the 6 months before the "as of" date.</li>
+        <li>Some jobs have no posted date. I left them in so you can check.</li>
+      </ul>
+
+      <div class="filter" id="metroFilter" hidden>
+        <label for="metro">Metro</label>
+        <select id="metro"><option value="">All metros</option></select>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Metro</th><th scope="col" aria-sort="descending"><button type="button" class="sort" id="sortDate">As of <span aria-hidden="true">&#9660;</span></button></th><th scope="col" class="num"># of jobs</th><th scope="col">Link to Excel</th></tr>
+          </thead>
+          <tbody>
+            <!-- One row per list. To add a list, follow job-list/_template/README.md in the repo. -->
+            <tr id="{{METRO_SLUG}}-{{YYYY-MM}}" data-metro="{{METRO}}" data-date="{{AS_OF_YYYY-MM-DD}}">
+              <td>{{METRO}}</td>
+              <td>{{AS_OF_SHORT}}</td>
+              <td class="num">{{JOB_COUNT}}</td>
+              <td><a class="dl" href="https://github.com/victorheymeyer/victorheymeyer.github.io/releases/download/{{RELEASE_TAG}}/{{FILE_NAME}}.xlsx" aria-label="Download the {{METRO}} list, Excel">Excel</a> <span class="alt">or <a href="https://github.com/victorheymeyer/victorheymeyer.github.io/releases/download/{{RELEASE_TAG}}/{{FILE_NAME}}.csv">CSV</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section>
+        <p>I'll be launching <a href="https://justnewjobs.com">JustNewJobs</a> in early 2027. In the meantime, follow <a href="https://www.linkedin.com/company/justnewjobs/" target="_blank" rel="noopener noreferrer">JustNewJobs on LinkedIn</a> for updates.</p>
+      </section>
+    </main>
+
+    <div class="container">
+      <div id="siteFooter"></div>
+    </div>
+  </div>
+</body>
+</html>
