@@ -2,6 +2,7 @@
    Phone layout applies below 700px. */
 
 :root {
+  color-scheme: light only;
   /* Colors */
   --forest: #1F3D2F;
   --sage: #6F977B;       /* accents only, not small text */
