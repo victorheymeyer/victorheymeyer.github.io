@@ -3,66 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Victor Heymeyer</title>
-  <meta name="description" content="Personal portfolio of data and analytics projects by Victor Heymeyer." />
-  <meta property="og:title" content="Victor Heymeyer - Personal Site" />
-  <meta property="og:description" content="Personal portfolio of data and analytics projects by Victor Heymeyer." />
-  <link rel="stylesheet" href="styles.css" />
-  <script defer src="/site-footer.js"></script>
+  <title>Victor Heymeyer | Product Builder</title>
+  <meta name="description" content="Victor Heymeyer, product builder in Seattle. Alsec, a data and AI studio, and custom wood furniture." />
+  <link rel="canonical" href="https://heymeyer.com/" />
+  <meta property="og:url" content="https://heymeyer.com/" />
+  <meta property="og:title" content="Victor Heymeyer | Product Builder" />
+  <meta property="og:description" content="Victor Heymeyer, product builder in Seattle. Alsec, a data and AI studio, and custom wood furniture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body class="home">
-  <div class="page">
-    <main class="container">
-      <section class="hero">
-        <div class="hero-text">
-          <h1>Victor Heymeyer</h1>
-          <p class="subtitle">Having fun, learning, and building stuff.</p>
-        </div>
-        <img src="victor-heymeyer.jpg" alt="Victor Heymeyer" class="avatar" />
-      </section>
+  <main>
+    <div class="wrap">
+      <header class="home-head">
+        <h1>Victor Heymeyer<br /><span>Product Builder</span></h1>
+        <img class="headshot" src="/victor-heymeyer.jpg" alt="Victor Heymeyer" width="184" height="184" />
+      </header>
 
-      <section>
-        <h2>About</h2>
-        <p class="section-intro">Product and finance leader who just loves to design and build things</p>
-        <dl class="about-facts">
-          <dt>Work</dt><dd>Microsoft (Product &amp; Strategic Finance) | Wall Street (Investment Banking)</dd>
-          <dt>Education</dt><dd>Chicago Booth MBA | Vanderbilt Engineering | CFA Charterholder</dd>
-          <dt>Interests</dt><dd>Data &amp; AI | Custom Woodworking | Landscape Design</dd>
-          <dt>Languages</dt><dd>English | French | Dutch</dd>
-          <dt>Base</dt><dd>Seattle, WA (via Geneva &amp; NYC)</dd>
-        </dl>
-      </section>
+      <nav class="main-links" aria-label="Main">
+        <a href="https://alsec.ai">
+          <span class="name"><img class="mark-alsec" src="/images/alsec-tile.svg" alt="" />Alsec</span>
+          <span class="desc">My data and AI studio. Products built on a solid foundation.</span>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M7 17 L17 7 M8.5 7 H17 V15.5" /></svg>
+        </a>
+        <a href="/furniture/">
+          <span class="name"><img class="mark-furniture" src="/images/furniture-mark.svg" alt="" />Furniture</span>
+          <span class="desc">Custom wood furniture, designed and built in Seattle.</span>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12 H19 M13 6 L19 12 L13 18" /></svg>
+        </a>
+      </nav>
 
-      <section>
-        <h2>Digital Projects</h2>
-        <p class="section-intro">Tinkering with LLMs, APIs, and modern data stacks. <a href="https://github.com/victorheymeyer/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <div class="digital-projects-grid">
-          <div class="project-row">
-            <span class="project-row-label">Quick Experiments</span>
-            <div class="projects-grid">
-              <a href="projects/llm-data/" class="card"><span>LLM Data Pull</span></a>
-              <a href="projects/airbnb-jobs/" class="card"><span>Airbnb Jobs</span></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Physical Projects</h2>
-        <p class="section-intro">Hands-on projects: custom furniture and 1920s Craftsman renovations</p>
-        <div class="projects-grid">
-          <a href="physical_projects/#custom-furniture" class="card"><span>Custom Furniture</span></a>
-          <a href="physical_projects/#tile-work" class="card"><span>Tile Work</span></a>
-          <a href="physical_projects/#outdoor" class="card"><span>Outdoor</span></a>
-          <a href="physical_projects/#workshop" class="card"><span>Workshop</span></a>
-        </div>
-      </section>
-    </main>
-
-    <div class="container">
-      <div id="siteFooter"></div>
+      <div class="small-links">
+        <a href="/bio/">More about me</a>
+        <a href="/job-list/product-management/">Free job lists</a>
+      </div>
     </div>
-  </div>
+  </main>
 
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>Victor Heymeyer | Seattle</div>
+      <div class="foot-links">
+        <a href="https://www.linkedin.com/in/heymeyer/">LinkedIn</a>
+        <a href="https://github.com/victorheymeyer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

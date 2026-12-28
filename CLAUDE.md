@@ -17,8 +17,8 @@ Bash at the start of a session if it isn't already running — don't rely on it
 having been left running or auto-starting. For any front-end change, give the
 user the `http://localhost:3000/...` link to the changed page(s) so they can
 verify in their own browser, matching the page's path under the repo root
-(e.g. a change to `projects/llm-data/index.html` gets
-`http://localhost:3000/projects/llm-data/index.html`).
+(e.g. a change to `furniture/index.html` gets
+`http://localhost:3000/furniture/`).
 
 Never use the internal Browser pane / preview tools (`mcp__Claude_Browser__*`)
 for this repo, even briefly to self-verify a UI change before reporting done.

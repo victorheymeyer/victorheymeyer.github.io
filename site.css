@@ -1,0 +1,136 @@
+/* Styles for the light pages: home, furniture, bio and /job-list/.
+   Phone layout applies below 700px. */
+
+:root {
+  /* Colors */
+  --forest: #1F3D2F;
+  --sage: #6F977B;       /* accents only, not small text */
+  --grey-green: #4F5F56;
+  --pale-green: #C5D3CA;
+  --white: #FFFFFF;
+
+  /* Type */
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --tracking: -0.035em;
+  --fs-h1: 56px;
+  --fs-body: 18px;
+  --fs-small: 16px;
+
+  /* Layout */
+  --width: 1040px;
+  --page-pad: 72px 6% 72px;
+  --foot-pad: 40px 6%;
+  --stack: 52px;         /* space between blocks in main */
+  --row-pad: 24px;
+}
+
+@media (max-width: 699.98px) {
+  :root {
+    --fs-h1: 40px;
+    --fs-body: 17px;
+    --page-pad: 48px 24px 40px;
+    --foot-pad: 32px 24px;
+    --stack: 36px;
+    --row-pad: 20px;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--white); color: var(--forest); font-family: var(--font); }
+a { color: var(--forest); }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--sage); outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: var(--tracking); line-height: 1.05; }
+img { display: block; }
+
+main { flex: 1 0 auto; padding: var(--page-pad); }
+.wrap { max-width: var(--width); margin: 0 auto; }
+main > .wrap { display: flex; flex-direction: column; gap: var(--stack); }
+
+.text-link { text-underline-offset: 5px; text-decoration-color: var(--sage); }
+.small-links { display: flex; flex-wrap: wrap; gap: 0 32px; }
+.small-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); color: var(--grey-green); text-underline-offset: 5px; }
+
+/* ---- Footer ---- */
+.site-foot { background: var(--forest); color: var(--white); padding: var(--foot-pad); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 40px; font-size: var(--fs-small); line-height: 1.5; }
+.foot-name { color: var(--white); text-decoration: none; }
+.foot-links { display: flex; gap: 32px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--pale-green); text-underline-offset: 4px; }
+
+/* ---- Home ---- */
+.home { --page-pad: 88px 6% 72px; --stack: 72px; }
+.home-head { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: center; gap: 32px 56px; }
+.home-head h1 { font-size: 63px; }
+.home-head h1 span { color: var(--sage); font-size: 48px; letter-spacing: -1.4px; }
+.headshot { width: 184px; height: 184px; border-radius: 50%; object-fit: cover; }
+.main-links { border-bottom: 1px solid var(--pale-green); }
+.main-links a { display: grid; grid-template-columns: 260px 1fr 24px; align-items: center; gap: 8px 40px; padding: 32px 0; border-top: 1px solid var(--pale-green); text-decoration: none; }
+.main-links a:hover { color: var(--sage); }
+.main-links .name { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+.main-links .desc { font-size: 18px; line-height: 1.55; color: var(--grey-green); }
+.main-links svg { fill: none; stroke: var(--sage); stroke-width: 2.25; stroke-linecap: square; }
+.mark-alsec { width: 38px; height: 38px; border-radius: 7px; }
+.mark-furniture { width: 38px; height: 31px; }
+.home .small-links { margin-top: -36px; }
+
+/* ---- Bio ---- */
+.bio-head { display: flex; flex-direction: column; gap: 20px; }
+.bio-head p { font-size: 22px; line-height: 1.5; color: var(--grey-green); }
+.facts { margin: 0; border-bottom: 1px solid var(--pale-green); }
+.facts > div { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: var(--row-pad) 0; border-top: 1px solid var(--pale-green); }
+.facts dt { flex: 0 0 260px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.5; }
+.facts dd { flex: 1 1 280px; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-body); line-height: 1.55; color: var(--grey-green); }
+.facts a { font-weight: 600; }
+.bio .small-links { margin-top: -28px; }
+
+/* ---- Furniture (one layout at every width; photo rows wrap by themselves) ---- */
+.furniture { --width: 620px; --page-pad: 0 6% 56px; --foot-pad: 40px 6%; }
+.furniture main > .wrap { display: block; }
+.furniture-head { padding: 40px 6% 64px; }
+.furniture-head .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; }
+.furniture-head img { width: 306px; max-width: 100%; height: auto; }
+.furniture-head a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); color: var(--grey-green); text-underline-offset: 5px; }
+.furniture h1 { font-size: clamp(36px, 4.2vw, 44px); text-wrap: balance; }
+.furniture h2 { font-size: 32px; font-weight: 600; letter-spacing: var(--tracking); line-height: 1.1; }
+.lead { display: flex; flex-direction: column; gap: 56px; padding-bottom: 88px; }
+.approach { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-bottom: 96px; }
+.approach h2 { flex: 1 1 220px; text-wrap: balance; }
+.approach div { flex: 2 1 400px; display: flex; flex-direction: column; gap: 20px; }
+.approach p { font-size: 18px; line-height: 1.55; color: var(--grey-green); }
+.work { display: flex; flex-direction: column; gap: 56px; padding-bottom: 56px; }
+.work h2 { margin-bottom: -16px; }
+.photo-row { display: flex; flex-wrap: wrap; gap: 48px 24px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+figure img { width: 100%; height: auto; }
+figcaption { font-size: var(--fs-small); line-height: 1.4; color: var(--grey-green); }
+.photo-row figure { flex: 1 1 240px; min-width: 0; }
+.photo-row img { aspect-ratio: 3 / 4; }
+/* Uneven on purpose: the shares make both photos the same height side by side. */
+.photo-row .bed { flex: 795 1 286px; }
+.photo-row .bed img { aspect-ratio: 1600 / 2012; }
+.photo-row .bookcase { flex: 481 1 173px; }
+.photo-row .bookcase img { aspect-ratio: 0.481; max-height: 470px; object-fit: cover; object-position: 36% 50%; }
+
+/* ---- Phone ---- */
+@media (max-width: 699.98px) {
+  body:not(.furniture) .site-foot .wrap { flex-direction: column; align-items: flex-start; }
+
+  .home { --page-pad: 48px 24px 40px; --stack: 48px; }
+  .home-head { flex-flow: column-reverse nowrap; align-items: flex-start; gap: 28px; }
+  .home-head h1 { font-size: 40px; }
+  .home-head h1 span { font-size: 30px; letter-spacing: -0.9px; }
+  .headshot { width: 112px; height: 112px; }
+  .main-links a { grid-template-columns: 1fr 24px; gap: 8px 12px; padding: 24px 0; }
+  .main-links .name { gap: 12px; font-size: 26px; }
+  .main-links .desc { grid-column: 1 / -1; grid-row: 2; font-size: 17px; line-height: 1.5; }
+  .mark-alsec { width: 33px; height: 33px; border-radius: 6px; }
+  .mark-furniture { width: 33px; height: 27px; }
+  .home .small-links { margin-top: -24px; }
+
+  .bio-head { gap: 14px; }
+  .bio-head p { font-size: 19px; }
+  .facts > div { gap: 6px; }
+  .facts dt { flex: 1 1 100%; font-size: 18px; }
+  .bio .small-links { margin-top: -20px; }
+}

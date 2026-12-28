@@ -10,22 +10,25 @@
   <meta property="og:url" content="https://heymeyer.com/job-list/{{FUNCTION_SLUG}}/" />
   <meta property="og:title" content="{{FUNCTION}} Jobs: {{METRO}}, {{MONTH_YEAR}}" />
   <meta property="og:description" content="A free list of {{JOB_COUNT}} {{FUNCTION_LOWERCASE}} jobs in the {{METRO}} area, as of {{AS_OF_LONG}}." />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="/site.css" />
   <link rel="stylesheet" href="/job-list/job-list.css" />
-  <script defer src="/site-footer.js"></script>
   <script defer src="/job-list/job-list.js"></script>
 </head>
-<body class="home job-list">
-  <div class="page">
-    <main class="container">
-      <h1>{{FUNCTION}} Job Lists</h1>
-
-      <ul class="scope">
-        <li>{{WHICH_ROLES}}</li>
-        <li>{{FUNCTION_SHORT}} Jobs in the metro area, plus a select few remote jobs.</li>
-        <li>Active jobs posted in the 6 months before the "as of" date.</li>
-        <li>Some jobs have no posted date. I left them in so you can check.</li>
-      </ul>
+<body class="job-list">
+  <main>
+    <div class="wrap">
+      <header class="list-head">
+        <h1>{{FUNCTION}} Job Lists</h1>
+        <ul class="scope">
+          <li>{{WHICH_ROLES}}</li>
+          <li>{{FUNCTION_SHORT}} Jobs in the metro area, plus a select few remote jobs.</li>
+          <li>Active jobs posted in the 6 months before the "as of" date.</li>
+          <li>Some jobs have no posted date. I left them in so you can check.</li>
+        </ul>
+      </header>
 
       <div class="filter" id="metroFilter" hidden>
         <label for="metro">Metro</label>
@@ -34,6 +37,7 @@
 
       <div class="table-scroll">
         <table>
+          <colgroup><col /><col /><col /><col /></colgroup>
           <thead>
             <tr><th scope="col">Metro</th><th scope="col" aria-sort="descending"><button type="button" class="sort" id="sortDate">As of <span aria-hidden="true">&#9660;</span></button></th><th scope="col" class="num"># of jobs</th><th scope="col">Link to Excel</th></tr>
           </thead>
@@ -49,14 +53,18 @@
         </table>
       </div>
 
-      <section>
-        <p>I'll be launching <a href="https://justnewjobs.com">JustNewJobs</a> in early 2027. In the meantime, follow <a href="https://www.linkedin.com/company/justnewjobs/" target="_blank" rel="noopener noreferrer">JustNewJobs on LinkedIn</a> for updates.</p>
-      </section>
-    </main>
-
-    <div class="container">
-      <div id="siteFooter"></div>
+      <p class="note">I'll be launching JustNewJobs.com in early 2027. In the meantime, follow <a class="text-link" href="https://www.linkedin.com/company/justnewjobs/" target="_blank" rel="noopener noreferrer">JustNewJobs on LinkedIn</a> for updates.</p>
     </div>
-  </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div><a class="foot-name" href="/">Victor Heymeyer</a> | Seattle</div>
+      <div class="foot-links">
+        <a href="https://www.linkedin.com/in/heymeyer/">LinkedIn</a>
+        <a href="https://github.com/victorheymeyer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
