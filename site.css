@@ -95,10 +95,12 @@ main > .wrap { display: flex; flex-direction: column; gap: var(--stack); }
 .furniture h1 { font-size: clamp(36px, 4.2vw, 44px); text-wrap: balance; }
 .furniture h2 { font-size: 32px; font-weight: 600; letter-spacing: var(--tracking); line-height: 1.1; }
 .lead { display: flex; flex-direction: column; gap: 56px; padding-bottom: 88px; }
-.approach { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-bottom: 96px; }
-.approach h2 { flex: 1 1 220px; text-wrap: balance; }
-.approach div { flex: 2 1 400px; display: flex; flex-direction: column; gap: 20px; }
+.approach { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; gap: 20px 40px; padding-bottom: 96px; }
+.approach h2 { text-wrap: balance; }
+.approach .text { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 20px; }
 .approach p { font-size: 18px; line-height: 1.55; color: var(--grey-green); }
+.approach .contact-info p { font-size: var(--fs-small); line-height: 1.6; }
+.contact-info strong { font-weight: 600; color: var(--forest); }
 .work { display: flex; flex-direction: column; gap: 56px; padding-bottom: 56px; }
 .work h2 { margin-bottom: -16px; }
 .photo-row { display: flex; flex-wrap: wrap; gap: 48px 24px; }
@@ -134,4 +136,6 @@ figcaption { font-size: var(--fs-small); line-height: 1.4; color: var(--grey-gre
   .facts > div { gap: 6px; }
   .facts dt { flex: 1 1 100%; font-size: 18px; }
   .bio .small-links { margin-top: -20px; }
+
+  .approach { display: flex; flex-direction: column; }
 }
