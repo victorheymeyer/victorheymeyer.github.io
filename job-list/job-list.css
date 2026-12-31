@@ -1,6 +1,9 @@
 /* Shared by every page in /job-list/. Loaded after /site.css, which defines the variables. */
 .job-list h1 { text-wrap: balance; }
 .list-head { display: flex; flex-direction: column; gap: 28px; }
+/* The link sits right of the title, or above it when there is no room. */
+.title-row { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 8px 40px; }
+.title-row a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; font-size: var(--fs-small); color: var(--grey-green); text-underline-offset: 5px; }
 .scope { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-body); line-height: 1.55; color: var(--grey-green); }
 .note { max-width: 760px; font-size: var(--fs-body); line-height: 1.55; color: var(--grey-green); }
 
