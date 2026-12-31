@@ -13,32 +13,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" />
-  <link rel="stylesheet" href="/site.css" />
+  <link rel="stylesheet" href="/site.css?v=2" />
 </head>
 <body class="bio">
   <main>
     <div class="wrap">
       <header class="bio-head">
         <h1>About me</h1>
-        <p>Product and finance leader</p>
+        <div class="byline">
+          <img src="/victor-heymeyer.jpg" alt="" width="88" height="88" />
+          <div>
+            <strong>Victor Heymeyer</strong>
+            <p>Product and finance leader</p>
+          </div>
+        </div>
       </header>
 
       <dl class="facts">
-        <div>
+        <div class="logo-row">
           <dt>Work</dt>
           <dd>
-            <div><a class="text-link" href="https://alsec.ai">Alsec</a> (Founder, data and AI studio)</div>
-            <div><a class="text-link" href="/furniture/">Custom furniture</a> (Designer &amp; Fabricator)</div>
-            <div>Microsoft (Product &amp; Strategic Finance)</div>
-            <div>Paschall &amp; Company (Investment Banking)</div>
+            <div><img class="logo" src="/images/alsec-tile.svg" alt="" width="40" height="40" /><span><a class="text-link" href="https://alsec.ai">Alsec</a> (Founder, data and AI studio)</span></div>
+            <div><img class="logo" src="/images/furniture-mark.svg" alt="" width="40" height="32" /><span><a class="text-link" href="/furniture/">Custom furniture</a> (Designer &amp; Fabricator)</span></div>
+            <div><img class="logo logo-line" src="/images/logos/microsoft.png" alt="" width="40" height="40" /><span>Microsoft (Product &amp; Strategic Finance)</span></div>
+            <div><img class="logo logo-line" src="/images/logos/paschall.png" alt="" width="40" height="40" /><span>Paschall &amp; Company (Investment Banking)</span></div>
           </dd>
         </div>
-        <div>
+        <div class="logo-row">
           <dt>Education</dt>
           <dd>
-            <div>Chicago Booth MBA</div>
-            <div>Vanderbilt Engineering</div>
-            <div>CFA Charterholder</div>
+            <div><img class="logo logo-line" src="/images/logos/booth.png" alt="" width="40" height="40" /><span>Chicago Booth MBA</span></div>
+            <div><img class="logo" src="/images/logos/vanderbilt.png" alt="" width="40" height="40" /><span>Vanderbilt Engineering</span></div>
+            <div><span class="logo logo-cfa" aria-hidden="true">CFA</span><span>CFA® charterholder</span></div>
           </dd>
         </div>
         <div>

@@ -26,6 +26,11 @@ Start the server, hand the user the localhost link, and let them check it in
 their own system browser. Only use the internal Browser pane if the user
 explicitly asks for it.
 
+## Stylesheet cache
+
+When site.css or job-list.css changes, raise the ?v= number for that file on
+every page that loads it.
+
 ## Git workflow
 
 Once a change is ready, proactively surface that it's ready ("want me to
