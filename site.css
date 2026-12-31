@@ -73,6 +73,8 @@ main > .wrap { display: flex; flex-direction: column; gap: var(--stack); }
 .main-links svg { fill: none; stroke: var(--sage); stroke-width: 2.25; stroke-linecap: square; }
 .mark-alsec { width: 38px; height: 38px; border-radius: 7px; }
 .mark-furniture { width: 38px; height: 31px; }
+.mark-microsoft { width: 38px; height: 38px; border: 1px solid var(--pale-green); border-radius: 7px; }
+.linkedin-icon { margin-left: -1px; }
 .home .small-links { margin-top: -36px; }
 
 /* ---- Bio ---- */
@@ -140,6 +142,7 @@ figcaption { font-size: var(--fs-small); line-height: 1.4; color: var(--grey-gre
   .main-links .desc { grid-column: 1 / -1; grid-row: 2; font-size: 17px; line-height: 1.5; }
   .mark-alsec { width: 33px; height: 33px; border-radius: 6px; }
   .mark-furniture { width: 33px; height: 27px; }
+  .mark-microsoft { width: 33px; height: 33px; border-radius: 6px; }
   .home .small-links { margin-top: -24px; }
 
   .bio-head { gap: 14px; }
