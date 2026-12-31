@@ -56,7 +56,6 @@ main > .wrap { display: flex; flex-direction: column; gap: var(--stack); }
 /* ---- Footer ---- */
 .site-foot { background: var(--forest); color: var(--white); padding: var(--foot-pad); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 40px; font-size: var(--fs-small); line-height: 1.5; }
-.foot-name { color: var(--white); text-underline-offset: 4px; }
 .foot-links { display: flex; gap: 32px; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--pale-green); text-underline-offset: 4px; }
 
